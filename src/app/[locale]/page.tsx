@@ -1,15 +1,44 @@
+'use client';
+
 import { useTranslations } from 'next-intl';
-import { games } from '@/content/games';
 import { Link } from '@/i18n/routing';
+import { useMemo } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import GameGrid from '@/components/GameGrid';
 import AnimatedSubtitle from '@/components/AnimatedSubtitle';
-import { ArrowRight, GitFork, FileCode, GitPullRequest, Zap } from 'lucide-react';
+import { ArrowRight, FileCode, GitPullRequest, Zap } from 'lucide-react';
+
+function ParticleField() {
+  const particles = useMemo(() => {
+    // Generate deterministic particle positions based on index
+    return Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      left: `${((i * 17 + 7) % 100)}%`,
+      delay: `${((i * 3) % 10)}s`,
+      duration: `${10 + ((i * 5) % 10)}s`,
+    }));
+  }, []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {particles.map((p) => (
+        <div
+          key={p.id}
+          className="particle"
+          style={{
+            left: p.left,
+            bottom: '-10px',
+            animationDelay: p.delay,
+            animationDuration: p.duration,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function HomePage() {
     const t = useTranslations('home');
-    const featuredGames = games.filter(g => g.featured).slice(0, 5);
 
     return (
         <div className="min-h-screen flex flex-col">
@@ -17,11 +46,17 @@ export default function HomePage() {
 
             {/* Hero Section */}
             <main className="flex-grow pt-24">
-                <section className="relative overflow-hidden py-20 sm:py-32 lg:pb-32 xl:pb-36 text-center px-4">
+                <section className="relative overflow-hidden py-20 sm:py-32 lg:pb-32 xl:pb-36 text-center px-4 scanline crt-scanlines">
+                    {/* Grid Background */}
+                    <div className="absolute inset-0 grid-bg pointer-events-none" />
+
+                    {/* Particle Container */}
+                    <ParticleField />
+
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neon-purple/20 via-background to-background pointer-events-none" />
 
                     <div className="relative z-10 max-w-4xl mx-auto space-y-8">
-                        <h1 className="text-5xl sm:text-7xl font-bold tracking-tighter neon-text-glow text-neon-cyan">
+                        <h1 className="text-5xl sm:text-7xl font-bold tracking-tighter neon-text-glow text-neon-cyan hero-glow">
                             {t('heroTitle')}
                         </h1>
                         <AnimatedSubtitle
@@ -47,9 +82,6 @@ export default function HomePage() {
                         </div>
                     </div>
                 </section>
-
-                {/* Featured Games (Optional, or just value props first?) Document says "Value Props -> How it works". 
-            But showing games is always good. I'll stick to Value Props as per doc. */}
 
                 {/* Value Props */}
                 <section className="py-20 bg-black/30 border-y border-white/5">
@@ -78,10 +110,10 @@ export default function HomePage() {
                         <h2 className="text-3xl font-bold mb-12 text-neon-purple neon-text-glow">{t('howTitle')}</h2>
 
                         <div className="grid sm:grid-cols-4 gap-6 text-left">
-                            <Step number="1" text={t('how1')} icon={<GitFork />} />
-                            <Step number="2" text={t('how2')} icon={<FileCode />} />
-                            <Step number="3" text={t('how3')} icon={<GitPullRequest />} />
-                            <Step number="4" text={t('how4')} icon={<Zap />} />
+                            <Step number="1" text={t('how1')} />
+                            <Step number="2" text={t('how2')} />
+                            <Step number="3" text={t('how3')} />
+                            <Step number="4" text={t('how4')} />
                         </div>
                     </div>
                 </section>
@@ -102,7 +134,7 @@ function ValueCard({ icon, title, body }: { icon: React.ReactNode, title: string
     );
 }
 
-function Step({ number, text, icon }: { number: string, text: string, icon: React.ReactNode }) {
+function Step({ number, text }: { number: string, text: string }) {
     return (
         <div className="glass-panel p-6 rounded-xl flex flex-col items-center text-center gap-4 hover:border-neon-purple/50 transition-colors group">
             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center font-bold font-mono text-neon-purple group-hover:bg-neon-purple group-hover:text-black transition-colors">

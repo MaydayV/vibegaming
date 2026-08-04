@@ -43,6 +43,11 @@ body {
 
   min-height: 100vh;
   overflow-x: hidden;
+
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Glassmorphism utilities */
@@ -111,5 +116,195 @@ body {
 
   .animate-blink {
     animation: blink 1s steps(2) infinite;
+  }
+
+  /* Flowing border animations */
+  @keyframes flow-horizontal {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes flow-vertical {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .animate-flow-horizontal {
+    animation: flow-horizontal 2s ease-in-out infinite;
+  }
+
+  .animate-flow-vertical {
+    animation: flow-vertical 2s ease-in-out infinite;
+  }
+
+  /* Card glow effects */
+  .card-glow {
+    box-shadow:
+      inset 0 0 20px rgba(0, 245, 255, 0.05),
+      0 0 30px rgba(0, 245, 255, 0.1);
+    transition: all 0.5s ease;
+  }
+
+  .game-card:hover .card-glow {
+    box-shadow:
+      inset 0 0 30px rgba(0, 245, 255, 0.1),
+      0 0 40px rgba(0, 245, 255, 0.2),
+      0 0 60px rgba(139, 92, 246, 0.1);
+  }
+
+  /* Flow border wrapper */
+  .flow-border {
+    pointer-events: none;
+  }
+
+  /* Tag hover animation */
+  .game-tag {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .game-card:hover .game-tag {
+    animation: tag-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes tag-pulse {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+  }
+
+  /* Hero Section Effects */
+
+  /* Scanline Animation */
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 245, 255, 0.1),
+      rgba(0, 245, 255, 0.3),
+      rgba(0, 245, 255, 0.1),
+      transparent
+    );
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* CRT Scanlines Overlay */
+  @keyframes crt-flicker {
+    0%, 100% {
+      opacity: 0.03;
+    }
+    50% {
+      opacity: 0.05;
+    }
+  }
+
+  .crt-scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    animation: crt-flicker 0.1s infinite;
+  }
+
+  /* Grid Background */
+  @keyframes grid-pulse {
+    0%, 100% {
+      opacity: 0.03;
+    }
+    50% {
+      opacity: 0.06;
+    }
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-pulse 4s ease-in-out infinite;
+  }
+
+  /* Floating Particles */
+  @keyframes float-particle {
+    0%, 100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(20px);
+      opacity: 0;
+    }
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--neon-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--neon-cyan);
+    animation: float-particle linear infinite;
+    pointer-events: none;
+  }
+
+  /* Glow Pulse for Hero */
+  @keyframes glow-pulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.3));
+    }
+    50% {
+      filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.5));
+    }
+  }
+
+  .hero-glow {
+    animation: glow-pulse 3s ease-in-out infinite;
   }
 }

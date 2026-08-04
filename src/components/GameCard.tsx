@@ -1,22 +1,26 @@
 import { Game } from '@/content/games';
 import { Link } from '@/i18n/routing';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { ExternalLink, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 
 export default function GameCard({ game }: { game: Game }) {
     const t = useTranslations('games');
-
-    // Tagline locale fallback: try to detect locale from t('code'), which we just added to messages.
-    // Note: 'nav.code' was added, but we are using 'games' namespace here.
-    // We need to access 'nav.code' or just 'code' if it was added to root (it wasn't, it was added to 'nav').
-    // Let's use a standard 'common' or root key next time, but for now access nav?
-    // Actually, useTranslations can be called multiple times.
-    const tNav = useTranslations('nav');
-    const localeCode = tNav('code') === 'zh' ? 'zh' : 'en';
+    const locale = useLocale();
 
     return (
-        <div className="group relative glass-panel rounded-xl overflow-hidden hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,245,255,0.15)] transition-all duration-300 border border-white/5 hover:border-neon-cyan/50 flex flex-col h-full">
+        <div className="game-card group relative glass-panel rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+            {/* Flowing Gradient Border Effect */}
+            <div className="flow-border absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-neon-cyan/50 to-transparent animate-flow-horizontal"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-neon-purple/30 to-transparent animate-flow-vertical"></div>
+            </div>
+
+            {/* Outer glow layer */}
+            <div className="card-glow absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
+
+            {/* Inner content wrapper */}
+            <div className="relative z-10 flex flex-col h-full">
             {/* Cover Image - 16:9 Aspect Ratio */}
             <div className="relative w-full aspect-video bg-black/50 overflow-hidden">
                 {game.cover ? (
@@ -37,7 +41,7 @@ export default function GameCard({ game }: { game: Game }) {
                 {game.featured && (
                     <div className="absolute top-3 right-3 z-10">
                         <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-black bg-neon-pink rounded shadow-[0_0_10px_rgba(255,43,214,0.6)]">
-                            Featured
+                            {t('featured')}
                         </span>
                     </div>
                 )}
@@ -66,15 +70,19 @@ export default function GameCard({ game }: { game: Game }) {
                 </div>
 
                 <p className="text-sm text-gray-400 line-clamp-2 min-h-[40px] mb-4 flex-grow">
-                    {/* @ts-ignore */}
+                    {/* @ts-expect-error Dynamic locale key access */}
                     {game.tagline[localeCode] || game.tagline.en}
                 </p>
 
                 <div className="mt-auto pt-3 border-t border-white/5 flex flex-row items-center justify-between sm:flex-col sm:items-start sm:gap-3">
                     {/* Tags Row */}
                     <div className="flex flex-wrap gap-2">
-                        {game.tags.slice(0, 3).map(tag => (
-                            <span key={tag} className="text-[10px] uppercase tracking-wider bg-white/5 px-2 py-1 rounded border border-white/5 text-gray-400 group-hover:border-neon-cyan/30 group-hover:text-neon-cyan/80 transition-colors">
+                        {game.tags.slice(0, 3).map((tag, index) => (
+                            <span
+                                key={tag}
+                                className="game-tag text-[10px] uppercase tracking-wider bg-white/5 px-2 py-1 rounded border border-white/5 text-gray-400 group-hover:border-neon-cyan/30 group-hover:text-neon-cyan/80 transition-all duration-300"
+                                style={{ animationDelay: `${index * 100}ms` }}
+                            >
                                 {tag}
                             </span>
                         ))}
@@ -87,7 +95,9 @@ export default function GameCard({ game }: { game: Game }) {
                             <span className="text-neon-purple font-medium">{game.author}</span>
                         </div>
                     </div>
-                </div>            </div>
+                </div>
+            </div>
+            </div>
         </div>
     );
 }

@@ -430,5 +430,364 @@ export const games: Game[] = [
         tags: ["Simulation", "Casual", "Pixel", "Web"],
         createdAt: "2026-04-07",
         cover: "/covers/crazy-farm.svg"
+    },
+
+    // ── Community / open-internet AI-made games (collected from GitHub,
+    //    itch.io jams, aibuiltgames.com & awesome-ai-built-games) ──
+
+    {
+        slug: "fly-pieter",
+        title: "Fly Pieter",
+        tagline: {
+            en: "A free-to-play MMO flight sim, 100% vibe-coded with Cursor — fly around skyscrapers with other players, no loading screens.",
+            zh: "免费 MMO 飞行模拟，100% 用 Cursor vibe coding 打造！在城市高楼间与其他玩家实时飞行，零加载。"
+        },
+        url: "https://fly.pieter.com/",
+        author: "levelsio",
+        source: "https://fly.pieter.com/",
+        tags: ["Flight", "3D", "Multiplayer", "Web", "Cursor"],
+        createdAt: "2026-02-25",
+        featured: true
+    },
+    {
+        slug: "vibesail",
+        title: "VibeSail",
+        tagline: {
+            en: "A relaxing free 3D sailing simulator — dynamic wind & water physics, daily races, and live multiplayer boats.",
+            zh: "免费 3D 帆船模拟器！动态风浪物理、每日竞速赛、实时多人联机，惬意航海。"
+        },
+        url: "https://vibesail.com/",
+        author: "NicolaManzini",
+        source: "https://vibesail.com/",
+        tags: ["Simulation", "3D", "Multiplayer", "Web"],
+        createdAt: "2026-03-02",
+        featured: true
+    },
+    {
+        slug: "oasis",
+        title: "Oasis",
+        tagline: {
+            en: "The first playable AI-generated game — every frame, physics rule and block is generated live by a transformer model.",
+            zh: "史上第一款可玩的 AI 生成游戏！每一帧画面、物理规则、方块都由 Transformer 模型实时生成。"
+        },
+        url: "https://oasis.decart.ai/",
+        author: "Decart AI",
+        source: "https://github.com/decartai/ai-sim",
+        tags: ["AI", "3D", "Sandbox", "Web"],
+        createdAt: "2026-02-25",
+        featured: true
+    },
+    {
+        slug: "emoji-sim",
+        title: "Emoji Sim",
+        tagline: {
+            en: "A village of emojis at your command — build villages, craft your own game rules, and lead your villagers.",
+            zh: "你统治一个 emoji 村庄！建造村庄、自定义游戏规则，带领你的村民发展壮大。"
+        },
+        url: "https://emojisim.com/",
+        author: "emojisim",
+        source: "https://emojisim.com/",
+        tags: ["Simulation", "Casual", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "suika-game",
+        title: "Suika Game",
+        tagline: {
+            en: "Drop and merge fruits — watermelon-style physics puzzler, built with Cursor & Claude.",
+            zh: "水果掉落合并，合成大西瓜！物理益智游戏，用 Cursor & Claude 制作。"
+        },
+        url: "https://suika-game.vercel.app/",
+        author: "vibe-coded",
+        source: "https://suika-game.vercel.app/",
+        tags: ["Puzzle", "Physics", "Claude", "Cursor", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "claudespace",
+        title: "ClaudeSpace",
+        tagline: {
+            en: "Survive the cosmos: dodge asteroids, blast enemies, and master your ship in this high-speed space shooter.",
+            zh: "宇宙生存战！躲避陨石、击杀敌机，掌控飞船武器，高速太空射击。"
+        },
+        url: "https://ladegeraet.github.io/claudespace/",
+        author: "ladegeraet",
+        source: "https://github.com/ladegeraet/claudespace",
+        tags: ["Shooter", "Arcade", "Claude", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "stellar-drift",
+        title: "Stellar Drift",
+        tagline: {
+            en: "Explore the vast universe and discover resources as you drift through deep space.",
+            zh: "在浩瀚宇宙中漂流探索，发现资源，开启星际旅程。"
+        },
+        url: "https://stellar-drift.web.app/",
+        author: "vibe-coded",
+        source: "https://stellar-drift.web.app/",
+        tags: ["3D", "Exploration", "Space", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "artbitrator",
+        title: "Artbitrator",
+        tagline: {
+            en: "The addictive quickdraw multiplayer game where AI judges your art in real-time — draw faster than your friends!",
+            zh: "超上瘾的多人速画对战！AI 实时评判你的画作，比朋友画得更快更准！"
+        },
+        url: "https://artbitrator.com/",
+        author: "artbitrator",
+        source: "https://artbitrator.com/",
+        tags: ["Multiplayer", "Drawing", "AI", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "tanks-ai",
+        title: "Tanks AI",
+        tagline: {
+            en: "Experience the thrill of tank battles — drive, aim, and blast your way to victory.",
+            zh: "坦克对战游戏！驾驶、瞄准、开火，体验刺激的坦克大战。"
+        },
+        url: "https://tanksai.com/",
+        author: "tanksai",
+        source: "https://tanksai.com/",
+        tags: ["Action", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "3d-tetris",
+        title: "3D Tetris",
+        tagline: {
+            en: "A 3D twist on the classic Tetris — clear entire platforms instead of lines.",
+            zh: "经典俄罗斯方块 3D 重制！不再是消行，而是清除整个平台。"
+        },
+        url: "https://3d-tetris-platforms.lovable.app/",
+        author: "lovable",
+        source: "https://3d-tetris-platforms.lovable.app/",
+        tags: ["Puzzle", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "oyster-arcade",
+        title: "Oyster Arcade",
+        tagline: {
+            en: "A retro web arcade with a CRT cabinet — Invaders, Space Jumper & Rocket Ship, built end-to-end with Claude Code.",
+            zh: "复古 CRT 街机网页厅！Invaders、Space Jumper、Rocket Ship 三款小游戏，全程用 Claude Code 打造。"
+        },
+        url: "https://arcade.oyster.to/",
+        author: "oyster",
+        source: "https://arcade.oyster.to/",
+        tags: ["Arcade", "Retro", "Claude", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "space-defenders",
+        title: "Space Defenders",
+        tagline: {
+            en: "A Space Invaders homage one-shotted with Claude Sonnet 3.7.",
+            zh: "致敬太空侵略者！用 Claude Sonnet 3.7 一次性提示词生成。"
+        },
+        url: "https://jasonleow.com/space-defenders/",
+        author: "jasonleow",
+        source: "https://jasonleow.com/space-defenders/",
+        tags: ["Arcade", "Shooter", "Claude", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "be-a-fish",
+        title: "Be a Fish",
+        tagline: {
+            en: "Be a fish, eat smaller fish, and grow bigger — dive in and dominate the ocean!",
+            zh: "化身一条鱼！吃掉小鱼不断变大，潜入深海称霸海洋！"
+        },
+        url: "https://www.be-a-fish.com/",
+        author: "vibe-coded",
+        source: "https://www.be-a-fish.com/",
+        tags: ["Arcade", "Casual", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "dyson-defender",
+        title: "Dyson Defender",
+        tagline: {
+            en: "Defend the Dyson sphere from relentless waves of alien invaders!",
+            zh: "守护戴森球！抵御一波波外星入侵者。"
+        },
+        url: "https://dyson-defender.vercel.app/",
+        author: "vibe-coded",
+        source: "https://dyson-defender.vercel.app/",
+        tags: ["Shooter", "Arcade", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "grid-golf",
+        title: "Grid Golf",
+        tagline: {
+            en: "A golf-inspired puzzle game — read the grid and sink every shot.",
+            zh: "高尔夫益智游戏！读懂网格，把每一杆都打进洞。"
+        },
+        url: "https://gridgolf.netlify.app/",
+        author: "vibe-coded",
+        source: "https://gridgolf.netlify.app/",
+        tags: ["Puzzle", "Sports", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "draw-line-racing",
+        title: "Draw Line Racing",
+        tagline: {
+            en: "Draw your own racing line and the cars follow it around country-shaped tracks.",
+            zh: "画出你的赛车路线，赛车沿你画的轨迹在各国形状赛道上飞驰。"
+        },
+        url: "https://drawlineracing.chyuang.com/",
+        author: "chyuang",
+        source: "https://drawlineracing.chyuang.com/",
+        tags: ["Racing", "Casual", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "cops-and-robbers",
+        title: "Cops and Robbers",
+        tagline: {
+            en: "Play the robber who steals cash, or the cop who chases them down — GTA meets NFS.",
+            zh: "扮演劫匪偷钱，或当警察追捕他们 — GTA 与 NFS 的结合体。"
+        },
+        url: "https://cops-and-robbers.vercel.app/",
+        author: "vibe-coded",
+        source: "https://cops-and-robbers.vercel.app/",
+        tags: ["Action", "3D", "Racing", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "snake-trae",
+        title: "Snake Trae",
+        tagline: {
+            en: "The classic snake game, reimagined as a vibe-coding build.",
+            zh: "经典贪吃蛇，以 vibe coding 方式重新打造。"
+        },
+        url: "https://snake-trae.vercel.app/",
+        author: "vibe-coded",
+        source: "https://snake-trae.vercel.app/",
+        tags: ["Arcade", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "ping-pong-ai",
+        title: "PingPong AI",
+        tagline: {
+            en: "A clean, fast ping-pong game you can play right in the browser.",
+            zh: "干净利落的网页乒乓游戏，浏览器即开即玩。"
+        },
+        url: "https://pingpongai.vercel.app/",
+        author: "vibe-coded",
+        source: "https://pingpongai.vercel.app/",
+        tags: ["Arcade", "Sports", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "super-jumper",
+        title: "Super Jumper",
+        tagline: {
+            en: "Jump, grab boosters, and race to the finish line in this colorful platformer.",
+            zh: "跳跃、收集加速道具，冲向终点！色彩缤纷的平台跑酷。"
+        },
+        url: "https://super-jumper-game.web.app/",
+        author: "vibe-coded",
+        source: "https://super-jumper-game.web.app/",
+        tags: ["Platformer", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "tic-tac-cricket",
+        title: "Tic-Tac Cricket",
+        tagline: {
+            en: "A unique mashup that combines Tic-Tac-Toe with the excitement of cricket.",
+            zh: "井字棋 + 板球的创意混搭！全新对战体验。"
+        },
+        url: "https://tictaccricket.netlify.app/",
+        author: "vibe-coded",
+        source: "https://tictaccricket.netlify.app/",
+        tags: ["Sports", "Puzzle", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "type-battles",
+        title: "Type Battles",
+        tagline: {
+            en: "Sharpen your typing skills, build combos, earn trophies, and face the final boss across 10 levels.",
+            zh: "提升打字速度，连击加分，赢取奖杯！闯过 10 关挑战最终 Boss。"
+        },
+        url: "https://www.typebattles.com/",
+        author: "vibe-coded",
+        source: "https://www.typebattles.com/",
+        tags: ["Educational", "Arcade", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "wildlife-match",
+        title: "Wildlife",
+        tagline: {
+            en: "Connect matching colored tiles to form groups — the bigger the group, the higher your score!",
+            zh: "连接同色方块组成群体，群体越大得分越高！"
+        },
+        url: "https://wildlife-game.vercel.app/",
+        author: "vibe-coded",
+        source: "https://wildlife-game.vercel.app/",
+        tags: ["Puzzle", "Casual", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "mars-landing",
+        title: "Mars Landing Simulator",
+        tagline: {
+            en: "Prepare for the ultimate Mars landing — manage thrust, descent and terrain.",
+            zh: "终极火星着陆体验！控制推力、下降速度与地形。"
+        },
+        url: "https://marslanding.vercel.app/",
+        author: "vibe-coded",
+        source: "https://marslanding.vercel.app/",
+        tags: ["Simulation", "3D", "Space", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "car-vs-monsters",
+        title: "Car vs Monsters",
+        tagline: {
+            en: "Drive through the city dodging or confronting monsters — collect power-ups to survive longer.",
+            zh: "驾车穿越城市，躲避或对抗怪物，收集道具存活更久！"
+        },
+        url: "https://3d-racer.netlify.app/",
+        author: "vibe-coded",
+        source: "https://3d-racer.netlify.app/",
+        tags: ["Racing", "Action", "3D", "Web"],
+        createdAt: "2026-03-05"
+    },
+    {
+        slug: "ai-dungeon",
+        title: "AI Dungeon",
+        tagline: {
+            en: "A text-based adventure powered by AI — create your own story with virtually unlimited possibilities.",
+            zh: "AI 驱动的文字冒险！由你创造剧情，可能性近乎无限。"
+        },
+        url: "https://play.aidungeon.io/",
+        author: "Latitude",
+        source: "https://play.aidungeon.io/",
+        tags: ["RPG", "LLM", "Text", "Web"],
+        createdAt: "2026-03-05",
+        featured: true
+    },
+    {
+        slug: "macro-data-refinement",
+        title: "Macro Data Refinement",
+        tagline: {
+            en: "A web sim of the macro data refinement workroom from the TV show Severance — sort the numbers.",
+            zh: "还原《人生切割术》中的宏数据精炼室 — 对数字进行分类。"
+        },
+        url: "https://macro-data-refinement-five.vercel.app/",
+        author: "vibe-coded",
+        source: "https://macro-data-refinement-five.vercel.app/",
+        tags: ["Puzzle", "Simulation", "Web"],
+        createdAt: "2026-03-05"
     }
 ];
