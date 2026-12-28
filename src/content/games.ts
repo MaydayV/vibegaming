@@ -430,5 +430,18 @@ export const games: Game[] = [
         tags: ["Simulation", "Casual", "Pixel", "Web"],
         createdAt: "2026-04-07",
         cover: "/covers/crazy-farm.svg"
+    },
+    {
+        slug: "died-here-the-shifting-hall",
+        title: "Died Here: The Shifting Hall",
+        tagline: {
+            en: "Your ghost repeats your last jump, but the gap has moved. Can you escape all three halls with every star?",
+            zh: "幽灵会重复你上次的跳跃，可陷阱已经换了位置。你能集齐三颗星，逃出三条走廊吗？"
+        },
+        url: "https://diedhere-ak6.pages.dev/play?daily=1",
+        author: "Quang Trung Nguyen",
+        tags: ["Platformer", "Arcade", "Web"],
+        createdAt: "2026-12-28",
+        cover: "/covers/died-here-the-shifting-hall.jpg"
     }
 ];
