@@ -435,8 +435,8 @@ export const games: Game[] = [
         slug: "keypad-era",
         title: "Keypad Era",
         tagline: {
-            en: "Old keypad-phone RPGs and action games, ported to the browser.",
-            zh: "按键手机时代的老游戏移植版，浏览器直接玩。"
+            en: "Old keypad-phone RPGs and action games, remastered in HD and ported to the browser.",
+            zh: "按键手机时代的老游戏高清重制移植版，浏览器直接玩。"
         },
         url: "https://xianliflc.github.io/java_port_games/index.en.html",
         author: "xianliflc",
