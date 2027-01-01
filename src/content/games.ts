@@ -435,12 +435,12 @@ export const games: Game[] = [
         slug: "keypad-era",
         title: "Keypad Era",
         tagline: {
-            en: "Old keypad-phone RPGs and action games, remastered in HD and ported to the browser.",
-            zh: "按键手机时代的老游戏高清重制移植版，浏览器直接玩。"
+            en: "Old keypad-phone RPGs and action games, remastered in HD, for download or online play.",
+            zh: "按键手机时代的老游戏高清重制多平台移植版，可下载也可在线玩。"
         },
         url: "https://xianliflc.github.io/java_port_games/index.en.html",
         author: "xianliflc",
-        tags: ["RPG", "Action", "Retro", "Web"],
+        tags: ["RPG", "Action", "Retro", "Multi-platform"],
         createdAt: "2026-12-29"
     }
 ];
